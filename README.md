@@ -55,23 +55,57 @@ They work well together. For swing trades, F&O or tax, use claude-trading-skills
 
 ## Install
 
-In Claude Code:
+You need Python 3.8 or newer and an internet connection for market data. The tools use the Python standard library only, so there is nothing to `pip install`. Every skill works in any agent that reads `SKILL.md` skills; pick yours below. Install all 13 together, because some skills call their neighbours (the paper journal uses the study, the study uses the scanner).
+
+### Claude Code
 
 ```
 /plugin marketplace add Pratikvatsh/india-day-trader-skill
 /plugin install india-day-trader-skill@india-day-trader-skill
 ```
 
-Or copy the skill folders by hand:
+Or from a terminal: `claude plugin marketplace add Pratikvatsh/india-day-trader-skill`, then `claude plugin install india-day-trader-skill@india-day-trader-skill`. Restart Claude Code afterwards.
+
+### Any agent, with the installer
+
+Clone the repository once, then run `install.py` with the name of your agent:
 
 ```bash
 git clone https://github.com/Pratikvatsh/india-day-trader-skill
-cp -r india-day-trader-skill/trader-* ~/.claude/skills/
+cd india-day-trader-skill
+python install.py claude        # Claude Code, without the plugin system: ~/.claude/skills
+python install.py codex         # OpenAI Codex: $CODEX_HOME/skills (~/.codex/skills)
+python install.py antigravity   # Google Antigravity: ~/.gemini/config/skills
+python install.py agents        # agents that read the shared ~/.agents/skills folder
+python install.py --dest PATH   # any other skills folder, for example a project's .agents/skills
+python install.py --list        # what is installed where
 ```
 
-On Windows PowerShell the second line is `Copy-Item -Recurse india-day-trader-skill\trader-* $HOME\.claude\skills\`.
+On macOS and Linux use `python3` if `python` is not found. Running it again updates the skills in place; your own files (journal, study, config) live in the `trader/` folder of your project and are never touched. Start a new session in your agent afterwards so it loads the skills.
 
-Then ask Claude: "download the Nifty 500 list and run the study". The first data download takes several minutes.
+### OpenAI Codex, without cloning
+
+Codex ships a skill installer that can fetch skills from GitHub. Ask Codex:
+
+```
+$skill-installer install trader-scanner trader-study trader-paper trader-entry trader-exit trader-risk trader-budget trader-broker trader-alerts trader-news trader-timemachine from Pratikvatsh/india-day-trader-skill
+```
+
+### Google Antigravity, for one project
+
+To use the skills in one workspace only, copy the `trader-*` folders into `.agents/skills/` at the root of that project (or run `python install.py --dest your-project/.agents/skills`).
+
+### Claude.ai and the Claude desktop app (chat)
+
+```bash
+python install.py claude-ai
+```
+
+This builds one zip per skill in `dist/`. Each zip swaps in a description under 200 characters, the stricter of the two limits in the Claude docs. Upload them in Customize > Skills > Add > Upload skill, with code execution turned on. One limit: the tools download prices from Yahoo Finance and NSE, and the claude.ai sandbox may not reach those sites, depending on your plan and network settings. If downloads fail there, use Claude Code, Codex or Antigravity on your own computer, where everything in this pack was tested.
+
+### First run
+
+Ask your agent: "download the Nifty 500 list and run the study". The first data download takes several minutes.
 
 ## The skills
 
@@ -151,7 +185,7 @@ This pack is built for the NSE, and `/trader-study` and `/trader-paper` only wor
 python -m unittest discover -s tests
 ```
 
-All offline, and GitHub runs them on Linux, Windows and macOS (Python 3.8 to 3.12) on every push. The original suite pins US mode; `test_india.py`, `test_study.py` and `test_paper.py` cover India mode, the short-side scanner, the hand-entered ticket, the charges, the trade simulator and the journal.
+All offline, and GitHub runs them on Linux, Windows and macOS (Python 3.8 to 3.12) on every push. The original suite pins US mode; `test_india.py`, `test_study.py` and `test_paper.py` cover India mode, the short-side scanner, the hand-entered ticket, the charges, the trade simulator and the journal. `test_install.py` checks the installer, the claude.ai zips and that every `SKILL.md` follows the shared skill format that Codex and Antigravity read.
 
 ## Contributing
 

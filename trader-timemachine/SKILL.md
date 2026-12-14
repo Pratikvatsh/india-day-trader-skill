@@ -13,7 +13,9 @@ description: >-
   carlo", "backtest this setup", "how often does this hit the target", "is
   this a coin flip", or after /trader-exit writes a plan, before
   /trader-budget.
-argument-hint: "[path to plan.json, or TICKER]"
+metadata:
+  short-description: "Replays how an NSE trade plan played out over thousands of past sessions before you risk money. Use for what are the odds, or replay this trade."
+  argument-hint: "[path to plan.json, or TICKER]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -37,7 +39,9 @@ rule on every past session. It is a simulation built from the stock's own
 recent bars, not a prediction. Day trading loses most people money, and a
 good-looking replay does not change that.
 
-`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives).
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/timemachine.py" run                    # trader/plan.json, 10,000 replays, seed 19

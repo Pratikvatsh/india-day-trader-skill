@@ -1,7 +1,7 @@
 {
   "name": "india-day-trader-skill",
   "description": "13 Claude skills for intraday trading on NSE and BSE: scan the Nifty 500, time entries and exits in IST, backtest the rules on real 5-minute bars with real Indian charges, and paper trade before you risk a rupee.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "author": {
     "name": "Pratik Vatsh",
     "url": "https://github.com/Pratikvatsh"

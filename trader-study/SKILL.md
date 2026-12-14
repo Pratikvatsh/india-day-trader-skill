@@ -1,27 +1,28 @@
 ---
 name: trader-study
 description: >-
-  Strategy Study for Indian (NSE) intraday trades. Learns from past 5-minute
-  bars which opening-range rule actually worked, long (close above the range)
-  and short (close below it): range length (5, 15 or 30 minutes from 9:15),
-  latest entry time, stop (range low, range midpoint,
-  0.5 % or 1 %), target (1R to 3R or hold to flat-by, with or without a
-  move to breakeven at +1R), after the broker's real intraday charges (Groww,
-  Zerodha, Upstox, Angel One, Dhan), and compares it with buying the 9:15
-  open. Picks the rule on older
-  days (train) and reports it on newer days it never saw (test), so a curve
-  fit shows up as one. Finds which conditions the winners shared (gap,
-  range width, relative volume, trend, NIFTY direction and gap, India VIX,
-  market breadth, entry time) and ranks
-  today's breakouts by them. The bar cache grows every evening fetch, so the
-  study learns from more days over time. Use when the user says "learn from
-  past data", "when should I enter", "should I buy at 9:15", "best stop loss",
-  "backtest", "improve the model", "which settings work", "what worked
-  lately", "rank today's breakouts", or before the Indian market opens.
-argument-hint: "[fetch|run|show|rank]"
+  Strategy study for Indian (NSE) intraday trades. Learns from past 5-minute
+  bars of the Nifty 500 which opening-range rule worked, long (close above the
+  range) and short (close below it): range length (5, 15 or 30 minutes from
+  9:15), latest entry time, stop (range low, midpoint, 0.5 % or 1 %) and target
+  (1R to 3R, or hold to flat-by, with or without breakeven at +1R), after the
+  broker's real intraday charges, against buying the 9:15 open. Picks the rule
+  on older days and grades it on newer days it never saw, so a curve fit shows
+  up as one. Finds what the winners shared (gap, range width, volume, trend,
+  NIFTY, India VIX, breadth, entry time) and ranks today's breakouts by it.
+  Use when the user says "learn from past data", "when should I enter",
+  "should I buy at 9:15", "best stop loss", "backtest", "what worked lately",
+  "rank today's breakouts", or before the Indian market opens.
+metadata:
+  short-description: "Backtests NSE opening-range rules on Nifty 500 5-minute bars with real Indian charges, graded on unseen days, and ranks today's signals. Use for backtest or what worked lately."
+  argument-hint: "[fetch|run|show|rank]"
 ---
 
 # trader-study
+
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 India only (NSE, 9:15 AM to 3:30 PM IST). Tool: `study.py` next to this file.
 Run it from the user's project folder: it reads and writes `trader/`.
@@ -31,16 +32,16 @@ Run it from the user's project folder: it reads and writes `trader/`.
 Evening (after 3:35 PM IST), or before the open:
 
 ```bash
-python ~/.claude/skills/trader-scanner/scan.py universe        # once: Nifty 500 -> trader/universe.txt
-python ~/.claude/skills/trader-study/study.py fetch            # ~4 min, merges new days into trader/cache/5m
-python ~/.claude/skills/trader-study/study.py run              # -> trader/study.json + report
+python3 "${CLAUDE_SKILL_DIR}/../trader-scanner/scan.py" universe        # once: Nifty 500 -> trader/universe.txt
+python3 "${CLAUDE_SKILL_DIR}/study.py" fetch            # ~4 min, merges new days into trader/cache/5m
+python3 "${CLAUDE_SKILL_DIR}/study.py" run              # -> trader/study.json + report
 ```
 
 Morning, after the picked range has formed and at least one bar closed past it:
 
 ```bash
-python ~/.claude/skills/trader-scanner/scan.py orb --or-minutes <M> --until <cutoff>   # add --side short for a SHORT rule
-python ~/.claude/skills/trader-study/study.py rank             # today's hits, filter PASS first
+python3 "${CLAUDE_SKILL_DIR}/../trader-scanner/scan.py" orb --or-minutes <M> --until <cutoff>   # add --side short for a SHORT rule
+python3 "${CLAUDE_SKILL_DIR}/study.py" rank             # today's hits, filter PASS first
 ```
 
 Then take ONE ranked hit through the usual chain with the study's flags (printed

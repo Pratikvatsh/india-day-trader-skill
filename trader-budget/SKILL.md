@@ -12,7 +12,9 @@ description: >-
   trade", "how much should I buy", "I have $5,000", "I only want to risk $50
   a trade", "set my rules", "keep 10% in cash", or after /trader-exit writes
   a plan.
-argument-hint: "[budget in dollars]"
+metadata:
+  short-description: "Sizes an NSE trade to your budget and your rupee max loss per trade. Use for how many shares, position size, or what can I afford."
+  argument-hint: "[budget in rupees]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -33,7 +35,9 @@ proposal only. trader-risk checks it and trader-broker asks the user yes or
 no. Day trading loses most people money. Sizing to a max loss keeps each
 loss small; it does not make a trade win.
 
-`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives).
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/size.py"                        # trader/plan.json + trader/config.json

@@ -14,7 +14,9 @@ description: >-
   says "place the order", "buy it", "execute", "send it to my broker",
   "close my position", "flatten", "get me out", "connect Alpaca", "set up
   paper trading", or after /trader-risk passes.
-argument-hint: "[order number]"
+metadata:
+  short-description: "Prints the order ticket for a planned NSE trade for you to enter yourself in Groww or any broker. Never places an order. Use after the risk check passes."
+  argument-hint: "[order number]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -43,7 +45,9 @@ separate gates, every time, for every order:
 
 Two yeses from the user, one PASS from the rules. No yes, no order.
 
-`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives).
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/ticket.py" show                     # every ticket, READY or not

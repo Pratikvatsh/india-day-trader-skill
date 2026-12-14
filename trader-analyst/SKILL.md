@@ -11,7 +11,9 @@ description: >-
   changed this quarter", "is revenue growing", "check the 10-Q", "compare
   margins", "sum up the call", "does it report this week", or before trading
   a stock around its earnings.
-argument-hint: "[tickers]"
+metadata:
+  short-description: "Reads a US company's reported numbers from SEC EDGAR filings (US stocks only). Use for earnings, revenue, margin or balance-sheet questions on a US-listed company."
+  argument-hint: "[tickers]"
 ---
 
 > **US only.** This skill reads US sources (SEC EDGAR / US House filings) and does not cover NSE or BSE
@@ -19,6 +21,10 @@ argument-hint: "[tickers]"
 
 
 # trader-analyst
+
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 Earnings move stocks more than anything else on the calendar, and the press
 release is written to put the best number first. This skill reads the numbers

@@ -12,7 +12,9 @@ description: >-
   "what is breaking out", "opening range breakouts", "scan for bull flags",
   "oversold stocks", "pre-market scan", "build my watchlist", "what should I
   look at today", or at the start of a trading day before /trader-news.
-argument-hint: "[universe | daily | orb] [--at HH:MM]"
+metadata:
+  short-description: "Scans the Nifty 500 for setups: opening-range breakouts and breakdowns on 5-minute bars, and daily setups before the open. Use for scan NSE or what is breaking out."
+  argument-hint: "[universe | daily | orb] [--at HH:MM]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -34,7 +36,9 @@ setup on a chart is not a prediction. Most people who day trade lose money;
 the scanner does not change that. It only saves you from flipping through
 5,000 charts by hand.
 
-`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives).
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scan.py" universe                       # -> trader/universe.txt

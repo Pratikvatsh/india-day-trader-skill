@@ -12,7 +12,9 @@ description: >-
   TSLA", "has it broken out", "did it break the opening range", "entry
   signal", "time my entry", "check my watchlist", or after /trader-scanner
   and /trader-news, before /trader-exit.
-argument-hint: "[TICKER] [--setup orb|level] [--interval 5m|1m]"
+metadata:
+  short-description: "Watches an NSE setup bar by bar on 5-minute charts and says when the entry triggers. Use for when do I enter, has it broken out, or entry for a ticker."
+  argument-hint: "[TICKER] [--setup orb|level] [--interval 5m|1m]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -33,7 +35,9 @@ CLOSES above it is. Then it says the time and the price, writes them down for
 the Exit Planner, and stops. It never buys anything. Day trading loses most
 people money, and a clean signal does not change that.
 
-`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives).
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/entry.py" check TSLA                  # 15-minute opening range, 5-minute bars

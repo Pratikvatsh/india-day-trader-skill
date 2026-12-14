@@ -10,7 +10,9 @@ description: >-
   the user says "any news on TSLA", "why is this moving", "what's the news on
   my watchlist", "morning briefing", "pre-market news", "monitor the news",
   "did anything break", "check the 8-Ks", or after /trader-scanner finds setups.
-argument-hint: "[tickers]"
+metadata:
+  short-description: "Breaking headlines for your NSE watchlist, flagging what moves a stock. Use for any news on a ticker, why is it moving, or news before the open."
+  argument-hint: "[tickers]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -24,6 +26,10 @@ argument-hint: "[tickers]"
 
 
 # trader-news
+
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 A chart can look perfect and still be about to gap on an earnings date, a
 halt or a lawsuit. Before a setup becomes a trade, this skill reads the two

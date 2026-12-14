@@ -13,7 +13,9 @@ description: >-
   "watch my stop", "watch my trade", "remind me to close by 3:55", "is the
   market open", "when does the market open", "get me a price", or right
   after /trader-exit writes a plan.
-argument-hint: "[ticker] [price]"
+metadata:
+  short-description: "Price alerts for NSE stocks: rings when a price, your stop or the 9:15 opening bell hits. Use for alert me when, watch this level, or is the market open."
+  argument-hint: "[ticker] [price]"
 ---
 
 > **India mode (default in this install).** Market is NSE: 9:15 AM to 3:30 PM IST, NSE 2026 holiday list,
@@ -33,7 +35,9 @@ nothing is sold by this skill. With a bracket order the stop-loss and the
 take-profit already sit at the broker and do the work; the alerts tell the
 user what happened and when it is time to be flat.
 
-`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives).
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/alerts.py" clock                          # NYSE open or closed, next open

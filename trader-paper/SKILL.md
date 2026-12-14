@@ -12,10 +12,16 @@ description: >-
   says "paper trade", "log this trade", "track my trades", "how did my paper
   trades do", "settle today's trades", "can I take another trade", "journal",
   or after /trader-exit during a paper-trading day.
-argument-hint: "[add|resolve|list|stats|check]"
+metadata:
+  short-description: "Paper-trading journal for NSE intraday trades: logs, settles from real 5-minute bars with Indian charges, keeps stats, stops the day after big losses. Never places orders."
+  argument-hint: "[add|resolve|list|stats|check]"
 ---
 
 # trader-paper
+
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 Tool: `paper.py` next to this file. Needs `trader-study` installed beside it
 (it borrows the bar download and the cost model). Run it from the user's
@@ -27,17 +33,17 @@ project folder; the journal is `trader/paper.json`.
    `study.py run`. Read the TEST line of the picked rule first.
 2. From the first signal time: `scan.py orb` (with `--side short` for a SHORT
    rule), then `/trader-entry`, `/trader-exit`, `/trader-timemachine --until 15:10`.
-3. Before logging: `python paper.py check` must print OK.
-4. Log it: `python paper.py add` reads `trader/plan.json`. By hand:
+3. Before logging: `python3 "${CLAUDE_SKILL_DIR}/paper.py" check` must print OK.
+4. Log it: `python3 "${CLAUDE_SKILL_DIR}/paper.py" add` reads `trader/plan.json`. By hand:
 
    ```bash
-   python paper.py add --symbol TCS --side short --entry 3120 --stop 3135.6 --target 3073.2 --time 9:50
+   python3 "${CLAUDE_SKILL_DIR}/paper.py" add --symbol TCS --side short --entry 3120 --stop 3135.6 --target 3073.2 --time 9:50
    ```
 
    `--time` is the close time of the signal bar (the entry). The trade is
    settled from the next bar on. Nothing goes to Groww or any broker.
-5. After flat-by (15:10) or the close: `python paper.py resolve`.
-6. `python paper.py stats`: results, with the study's TEST average beside them.
+5. After flat-by (15:10) or the close: `python3 "${CLAUDE_SKILL_DIR}/paper.py" resolve`.
+6. `python3 "${CLAUDE_SKILL_DIR}/paper.py" stats`: results, with the study's TEST average beside them.
 
 ## Commands
 

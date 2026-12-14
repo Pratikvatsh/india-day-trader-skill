@@ -11,7 +11,9 @@ description: >-
   Pelosi buying", "track Nancy Pelosi", "Congress trades", "politician stock
   trades", "did any congressman buy X", "alert me when Pelosi files", or
   "run the Pelosi skill".
-argument-hint: "[member name] [--read]"
+metadata:
+  short-description: "Tracks stock trades disclosed by members of the US Congress (US stocks only). Use for what did Pelosi buy, or congress stock trades."
+  argument-hint: "[member name] [--read]"
 ---
 
 > **US only.** This skill reads US sources (SEC EDGAR / US House filings) and does not cover NSE or BSE
@@ -19,6 +21,10 @@ argument-hint: "[member name] [--read]"
 
 
 # trader-pelosi
+
+`${CLAUDE_SKILL_DIR}` below is this skill's folder (where this SKILL.md lives); the other trader-*
+skills are its sibling folders. Run commands from the user's project folder, which holds `trader/`.
+On Windows, use `python` where a command says `python3`.
 
 Members of Congress have to report their trades, their spouse's and their
 dependent children's. The House Clerk posts every report as a PDF and lists
