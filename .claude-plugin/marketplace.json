@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "india-day-trader-skill",
+  "description": "Intraday trading skills for Claude, India (NSE/BSE) edition",
+  "owner": {
+    "name": "Pratik Vatsh",
+    "url": "https://github.com/Pratikvatsh"
+  },
+  "plugins": [
+    {
+      "name": "india-day-trader-skill",
+      "description": "Thirteen Claude skills for NSE/BSE intraday trading: chart scanner (long and short breakouts), news, entry timer, exit planner, time machine, risk and budget checks in rupees, order tickets you place yourself, price alerts, a strategy study that backtests on real 5-minute bars with exact broker charges, and a paper-trading journal with a circuit breaker. US mode still works.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/Pratikvatsh/india-day-trader-skill"
+    }
+  ]
+}
