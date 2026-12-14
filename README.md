@@ -97,11 +97,13 @@ To use the skills in one workspace only, copy the `trader-*` folders into `.agen
 
 ### Claude.ai and the Claude desktop app (chat)
 
+Download the `trader-*.zip` files from the [latest release](https://github.com/Pratikvatsh/india-day-trader-skill/releases/latest), or build them yourself:
+
 ```bash
 python install.py claude-ai
 ```
 
-This builds one zip per skill in `dist/`. Each zip swaps in a description under 200 characters, the stricter of the two limits in the Claude docs. Upload them in Customize > Skills > Add > Upload skill, with code execution turned on. One limit: the tools download prices from Yahoo Finance and NSE, and the claude.ai sandbox may not reach those sites, depending on your plan and network settings. If downloads fail there, use Claude Code, Codex or Antigravity on your own computer, where everything in this pack was tested.
+That builds one zip per skill in `dist/`. Each zip swaps in a description under 200 characters, the stricter of the two limits in the Claude docs. Upload them in Customize > Skills > Add > Upload skill, with code execution turned on. One limit: the tools download prices from Yahoo Finance and NSE, and the claude.ai sandbox may not reach those sites, depending on your plan and network settings. If downloads fail there, use Claude Code, Codex or Antigravity on your own computer, where everything in this pack was tested.
 
 ### First run
 
