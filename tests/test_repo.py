@@ -43,7 +43,7 @@ class Repo(unittest.TestCase):
         self.assertEqual(found, sorted(SKILLS))
 
     def test_root_layout(self):
-        root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git"))
+        root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git") and d not in ("__pycache__", "dist"))
         self.assertEqual(root, sorted([".claude-plugin", "LICENSE", "README.md", "docs", "install.py", "tests"] + SKILLS))
 
     def test_license_keeps_the_original_copyright(self):

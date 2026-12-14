@@ -16,7 +16,9 @@ from _load import ROOT
 
 spec = importlib.util.spec_from_file_location("india_install", os.path.join(ROOT, "install.py"))
 inst = importlib.util.module_from_spec(spec)
+_dwb, sys.dont_write_bytecode = sys.dont_write_bytecode, True   # no __pycache__ in the repo root
 spec.loader.exec_module(inst)
+sys.dont_write_bytecode = _dwb
 
 ALLOWED_KEYS = {"name", "description", "license", "allowed-tools", "metadata"}  # Agent Skills spec
 
