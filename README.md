@@ -6,7 +6,7 @@
 ![Universe: Nifty 500](https://img.shields.io/badge/universe-Nifty%20500-138808)
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776ab)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-brightgreen)
-![Tests: 360 passing](https://img.shields.io/badge/tests-360%20passing-brightgreen)
+[![tests](https://github.com/Pratikvatsh/india-day-trader-skill/actions/workflows/tests.yml/badge.svg)](https://github.com/Pratikvatsh/india-day-trader-skill/actions/workflows/tests.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 13 Claude skills for intraday trading on NSE and BSE: scan the Nifty 500, time entries and exits in IST, backtest the rules on real 5-minute bars with real Indian charges, and paper trade before you risk a rupee.
@@ -141,11 +141,11 @@ This pack is built for the NSE, and `/trader-study` and `/trader-paper` only wor
 python -m unittest discover -s tests
 ```
 
-All offline. The original suite pins US mode; `test_india.py`, `test_study.py` and `test_paper.py` cover India mode, the short-side scanner, the hand-entered ticket, the charges, the trade simulator and the journal.
+All offline, and GitHub runs them on Linux, Windows and macOS (Python 3.8 to 3.12) on every push. The original suite pins US mode; `test_india.py`, `test_study.py` and `test_paper.py` cover India mode, the short-side scanner, the hand-entered ticket, the charges, the trade simulator and the journal.
 
 ## Contributing
 
-Issues and pull requests are welcome, especially 2027 NSE holidays, more brokers' charges, and new intraday setups for the study to test. If the pack helps you, a star helps other Indian traders find it.
+Issues and pull requests are welcome, especially 2027 NSE holidays, more brokers' charges, and new intraday setups for the study to test. See [CONTRIBUTING](.github/CONTRIBUTING.md). Questions and paper-trading results go in [Discussions](https://github.com/Pratikvatsh/india-day-trader-skill/discussions). If the pack helps you, a star helps other Indian traders find it.
 
 ## Credits
 

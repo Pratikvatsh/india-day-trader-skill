@@ -1,0 +1,38 @@
+name: Bug report
+description: A tool gave a wrong number, crashed, or a skill did something unexpected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Never paste broker passwords, API keys, tokens or account numbers here.
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill or script?
+      placeholder: trader-study / study.py run
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran or asked Claude
+      placeholder: python study.py run --max-loss 1000
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What happened (paste the output or the error)
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+  - type: input
+    id: env
+    attributes:
+      label: Python version and OS
+      placeholder: Python 3.12, Windows 11

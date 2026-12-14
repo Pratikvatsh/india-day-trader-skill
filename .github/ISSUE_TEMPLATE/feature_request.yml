@@ -1,0 +1,15 @@
+name: Feature or setup request
+description: A new setup for the study to test, a broker's charges, an NSE list, or anything else
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      placeholder: Test a VWAP pullback setup on the Nifty 500
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How would you use it in your trading day?
