@@ -1,0 +1,54 @@
+Strategy study, NSE 5-minute bars: 497 stocks, 62 sessions (2026-09-10 to 2026-12-11), 30,729 stock-days.
+TRAIN = days before 2026-11-13, TEST = 2026-11-13 onward (never used to pick). Flat by 15:10.
+Costs: Groww intraday charges at Rs 500 max loss a trade, plus 2 bps slippage a leg.
+778 rules tested; 768 with 150+ train trades; 0 of those were positive on TEST.
+
+Top rules by TRAIN average R (net of costs), with their TEST result:
+  rule                                                      n    avg R    win |      n    avg R    win
+  SHORT 30m range, by 10:30, stop pct:0.5, tgt hold      5453   +0.252    38% |   2991   -0.102    36%
+  SHORT 30m range, by 10:30, stop pct:0.5, tgt hold+BE   5453   +0.191    27% |   2991   -0.100    26%
+  SHORT 30m range, by 11:30, stop pct:0.5, tgt hold      7809   +0.190    38% |   4229   -0.096    36%
+  SHORT 30m range, by 10:30, stop pct:0.5, tgt 3R        5453   +0.171    41% |   2991   -0.113    37%
+  SHORT 30m range, by 11:30, stop pct:0.5, tgt hold+BE   7809   +0.140    28% |   4229   -0.095    28%
+  SHORT 30m range, by 13:00, stop pct:0.5, tgt hold      9550   +0.127    38% |   5115   -0.111    36%
+  SHORT 30m range, by 11:30, stop pct:0.5, tgt 3R        7809   +0.125    40% |   4229   -0.116    37%
+  SHORT 15m range, by 10:30, stop pct:0.5, tgt hold      7726   +0.121    33% |   3979   -0.131    34%
+  SHORT 30m range, by 10:30, stop or-mid, tgt hold       5455   +0.118    46% |   2991   -0.126    40%
+  SHORT 30m range, by 10:30, stop pct:0.5, tgt 3R+BE     5453   +0.114    31% |   2991   -0.108    28%
+  SHORT 30m range, by 10:30, stop pct:1.0, tgt hold      5452   +0.108    49% |   2989   -0.102    43%
+  SHORT 30m range, by 10:30, stop pct:1.0, tgt hold+BE   5452   +0.106    44% |   2989   -0.104    40%
+
+PICKED ON TRAIN: SHORT 30m range, by 10:30, stop pct:0.5, tgt hold
+  train: 5453 trades, avg +0.252 R, win 38%
+  test:  2991 trades, avg -0.102 R (+-0.064), win 36%  -> LOSES on unseen days
+
+Opening-range length (best rule for each, picked on train):
+  LONG 5m range, by 10:30, stop pct:0.5, tgt hold      train -0.071  test -0.292
+  LONG 15m range, by 10:30, stop pct:1.0, tgt hold     train -0.099  test -0.238
+  LONG 30m range, by 10:30, stop or-low, tgt hold+BE   train -0.117  test -0.225
+  SHORT 5m range, by 10:30, stop pct:0.5, tgt hold     train +0.001  test -0.045
+  SHORT 15m range, by 10:30, stop pct:0.5, tgt hold    train +0.121  test -0.131
+  SHORT 30m range, by 10:30, stop pct:0.5, tgt hold    train +0.252  test -0.102
+  Buying the 9:15 open (best of its variants): buy 9:15 open, stop pct:0.5, target hold, train -0.175, test -0.097
+
+What the picked rule's trades had in common (thirds cut on TRAIN, avg R train / test):
+  gap from yesterday's close, %                  under -0.20%: +0.040 / -0.187 | -0.20% to 0.27%: +0.353 / -0.065 | 0.27% or more: +0.358 / -0.077 *
+  opening-range width, % of entry                under 1.07%: +0.201 / -0.098 | 1.07% to 1.65%: +0.274 / -0.161 | 1.65% or more: +0.281 / -0.029 *
+  range volume vs the stock's median             under 0.70: +0.185 / -0.120 * | 0.70 to 1.22: +0.180 / -0.050 | 1.22 or more: +0.116 / -0.140
+  yesterday's close vs its 20-day average, %     under -4.00%: +0.275 / -0.099 | -4.00% to -0.16%: +0.436 / -0.107 * | -0.16% or more: +0.013 / -0.100
+  NIFTY 50 from 9:15 to the entry, %             under -0.35%: +0.536 / -0.108 * | -0.35% to 0.07%: +0.090 / -0.042 | 0.07% or more: +0.197 / -0.139
+  NIFTY 50 gap at the open, %                    under -0.07%: -0.297 / -0.037 | -0.07% to 0.24%: +0.124 / -0.226 | 0.24% or more: +0.774 / -0.077 *
+  India VIX at yesterday's close                 under 13.43%: +0.431 /    -   * | 13.43% to 14.78%: +0.404 / -0.186 | 14.78% or more: -0.070 / -0.085
+  stocks above their 9:15 bar at the entry, %    under 29.16%: +0.475 / -0.041 | 29.16% to 44.76%: +0.577 / -0.188 * | 44.76% or more: -0.295 / -0.074
+  entry time                                     before 9:55: +0.739 / -0.048 * | 9:55 to 10:05: +0.164 / +0.027 | 10:05 or later: +0.019 / -0.201
+
+Best two-feature filter on TRAIN: nifty_gap 0.24% or more AND breadth 29.16% to 44.76%
+  train: 554 trades, avg +1.656 R | test: 471 trades, avg -0.035 R -> inside the noise band on unseen days: no proven edge
+
+Settings for tomorrow (from the picked rule):
+  python scan.py orb --or-minutes 30 --until 10:30 --side short
+  python entry.py check TICKER --setup orb --or-minutes 30 --side short --write
+  python exit.py plan --stop pct:0.5 --target 3R --flat-by 15:10 --side short --write   (the study held to flat-by with no target; 3R stands in)
+  python timemachine.py run --until 15:10 --write
+History, not a forecast: 62 sessions is a short sample and the stocks move together.
+Wrote trader/study.json.
