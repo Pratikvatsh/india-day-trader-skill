@@ -39,6 +39,58 @@ class Hours(unittest.TestCase):
             self.assertEqual(scan.eastern_offset(utc), 5.5)
 
 
+class HolidayFile(unittest.TestCase):
+    """trader/nse_holidays.json adds next year's NSE list without a code change."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.path = os.path.join(self.tmp, "nse_holidays.json")
+        os.environ["TRADER_NSE_HOLIDAYS"] = self.path
+
+    def tearDown(self):
+        os.environ.pop("TRADER_NSE_HOLIDAYS", None)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def write(self, text):
+        with open(self.path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def test_no_file_means_2026_only(self):
+        risk = load("trader-risk", "check", "IN")
+        self.assertEqual(risk.CALENDAR_YEARS, (2026,))
+        self.assertEqual(risk.NSE_HOLIDAYS_EXTRA, {})
+
+    def test_file_adds_dates_and_the_year(self):
+        self.write(json.dumps({"holidays": {"2027-01-26": "Republic Day", "2027-04-14": "Ambedkar Jayanti"}}))
+        for folder, name in (("trader-risk", "check"), ("trader-alerts", "alerts"), ("trader-exit", "exit")):
+            mod = load(folder, name, "IN")
+            self.assertIn("2027-01-26", mod.NYSE_HOLIDAYS, name)
+            self.assertIn("2026-01-26", mod.NYSE_HOLIDAYS, name)     # the built-in list stays
+            if hasattr(mod, "CALENDAR_YEARS"):                       # exit.py has no year list
+                self.assertEqual(mod.CALENDAR_YEARS, (2026, 2027), name)
+        scan = load("trader-scanner", "scan", "IN")
+        self.assertIn("2027-04-14", scan.NYSE_HOLIDAYS)
+
+    def test_bad_dates_are_skipped(self):
+        self.write(json.dumps({"2027-01-26": "Republic Day", "2027-02-30": "no such day", "soon": "x"}))
+        risk = load("trader-risk", "check", "IN")
+        self.assertEqual(risk.NSE_HOLIDAYS_EXTRA, {"2027-01-26": "Republic Day"})
+
+    def test_broken_json_falls_back(self):
+        self.write("{not json")
+        err = io.StringIO()
+        from contextlib import redirect_stderr
+        with redirect_stderr(err):
+            risk = load("trader-risk", "check", "IN")
+        self.assertEqual(risk.CALENDAR_YEARS, (2026,))
+        self.assertIn("not valid JSON", err.getvalue())
+
+    def test_us_mode_ignores_the_file(self):
+        self.write(json.dumps({"2027-01-26": "Republic Day"}))
+        scan = load("trader-scanner", "scan", "US")
+        self.assertNotIn("2027-01-26", scan.NYSE_HOLIDAYS)
+
+
 class Symbols(unittest.TestCase):
     def test_yahoo_symbols(self):
         scan = load("trader-scanner", "scan", "IN")

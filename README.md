@@ -105,6 +105,16 @@ Things you can ask: "scan NSE for opening-range breakdowns", "backtest the openi
 | 15:10 | flat |
 | after the close | `/trader-paper resolve` settles the paper trades |
 
+## NSE holidays
+
+The 2026 NSE holiday list is built in. NSE publishes the next year's list in a circular each December, and the 2027 list goes into the next release once it is out. Until then you can add it yourself: save the dates from the circular in your project folder as `trader/nse_holidays.json`, and every skill picks them up.
+
+```json
+{"holidays": {"2027-01-26": "Republic Day"}}
+```
+
+Put in the whole year from the circular. Any year with a date in the file counts as known, so a missing date would be treated as a trading day. On a date in a year the pack doesn't know, it tells you to check nseindia.com.
+
 ## The study: three months of NSE data
 
 The numbers below come from the run on 14 December 2026. It covers **497 Nifty 500 stocks over 62 trading sessions (10 September to 11 December 2026), 30,729 stock-days of 5-minute bars**, with 778 rule variations tested. Yahoo serves the last 60 days of 5-minute bars; the study keeps every day it has downloaded, so the history grows each evening you run `fetch`.

@@ -570,6 +570,36 @@ NSE_HOLIDAYS_2026 = {  # NSE equity segment, weekday closures (Tickertape / Upst
     "2026-11-24": "Prakash Gurpurb Sri Guru Nanak Dev",
     "2026-12-25": "Christmas",
 }
+
+
+NSE_HOLIDAYS_FILE = "trader/nse_holidays.json"   # optional; TRADER_NSE_HOLIDAYS overrides the path
+
+
+def _nse_holidays_file(path=None):
+    """Extra NSE trading holidays, such as next year's list from the NSE circular, read from
+    trader/nse_holidays.json: {"holidays": {"2027-01-26": "Republic Day", ...}}. A missing file
+    gives {} and the built-in 2026 list still applies. Put in the WHOLE year: a year that has
+    any date in the file counts as known, so a missing date would be treated as a trading day."""
+    import json as _json_mkt
+    p = path or _os_mkt.environ.get("TRADER_NSE_HOLIDAYS") or NSE_HOLIDAYS_FILE
+    try:
+        with open(p, encoding="utf-8") as fh:
+            doc = _json_mkt.load(fh)
+    except OSError:
+        return {}
+    except ValueError as e:
+        _sys_mkt.stderr.write("warning: %s is not valid JSON (%s); using the built-in holidays\n" % (p, e))
+        return {}
+    rows = doc.get("holidays", doc) if isinstance(doc, dict) else {}
+    out = {}
+    for k, v in (rows.items() if isinstance(rows, dict) else []):
+        try:
+            _dt_mkt.date(int(k[0:4]), int(k[5:7]), int(k[8:10]))
+        except (TypeError, ValueError):
+            continue
+        if len(k) == 10:
+            out[k] = str(v)
+    return out
 FLAT_BY_DEFAULT = "15:55"
 NO_ENTRIES_AFTER_DEFAULT = "15:30"
 DAILY_MIN_VOLUME = 1000000
@@ -587,16 +617,18 @@ def _ysym(sym):
 
 if MARKET == "IN":
     _g_mkt = globals()
+    NSE_HOLIDAYS_EXTRA = _nse_holidays_file()
     FLAT_BY_DEFAULT = "15:10"            # before broker intraday auto square-off; change flat_by in trader/config.json
     NO_ENTRIES_AFTER_DEFAULT = "14:45"
     DAILY_MIN_VOLUME = 100000
     if "NYSE_HOLIDAYS" in _g_mkt:
         NYSE_HOLIDAYS.clear()
         NYSE_HOLIDAYS.update(NSE_HOLIDAYS_2026)
+        NYSE_HOLIDAYS.update(NSE_HOLIDAYS_EXTRA)
     if "NYSE_EARLY_CLOSE" in _g_mkt:
         NYSE_EARLY_CLOSE.clear()
     if "CALENDAR_YEARS" in _g_mkt:
-        CALENDAR_YEARS = (2026,)
+        CALENDAR_YEARS = tuple(sorted({2026} | {int(k[:4]) for k in NSE_HOLIDAYS_EXTRA}))
     if "OPEN" in _g_mkt:
         OPEN = _dt_mkt.time(9, 15)
         CLOSE = _dt_mkt.time(15, 30)
@@ -682,7 +714,7 @@ if MARKET == "IN":
         class _INOut(object):
             """Rewrites US wording on the console: $ -> Rs, New York / ET -> IST, NYSE -> NSE."""
             _subs = [(_re_mkt.compile(r"\bNew York\b"), "IST"), (_re_mkt.compile(r"(?<![A-Za-z])ET\b"), "IST"),
-                     (_re_mkt.compile(r"\bNYSE\b"), "NSE"), (_re_mkt.compile(r"\bUS-listed\b"), "NSE-listed")]
+                     (_re_mkt.compile(r"\bnyse\.com\b"), "nseindia.com"), (_re_mkt.compile(r"\bNYSE\b"), "NSE"), (_re_mkt.compile(r"\bUS-listed\b"), "NSE-listed")]
 
             def __init__(self, inner):
                 self._inner = inner

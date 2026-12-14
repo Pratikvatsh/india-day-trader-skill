@@ -2,7 +2,7 @@
 
 Thanks for helping. Issues and pull requests are welcome, especially:
 
-- NSE trading holidays for 2027 and later (`NSE_HOLIDAYS_2026` in each script's India block)
+- NSE trading holidays for 2027 and later, from the official NSE circular (next to `NSE_HOLIDAYS_2026` in each script's India block; users can also drop them in `trader/nse_holidays.json`)
 - charges for more Indian brokers (`BROKERS` in `trader-study/study.py`)
 - new intraday setups for `trader-study` to test
 - fixes for anything that reads NSE data wrongly
