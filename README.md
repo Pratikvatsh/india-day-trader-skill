@@ -2,6 +2,8 @@
 
 13 Claude skills for intraday trading on NSE and BSE: scan the Nifty 500, time entries and exits in IST, backtest the rules on real 5-minute bars with real Indian charges, and paper trade before you risk a rupee.
 
+> **Made for Indian traders and the NSE.** Everything works out of the box for the Indian market: NSE hours (9:15 to 15:30 IST), NSE trading holidays, NSE symbols (`RELIANCE`, `M&M`, `BAJAJ-AUTO`), Nifty 50/100/200/500 stock lists, India VIX, prices in rupees, Indian intraday charges (STT, stamp duty, GST, SEBI and exchange fees), Indian brokers (Groww, Zerodha, Upstox, Angel One, Dhan) and an exit before the broker's MIS auto square-off. BSE symbols work too (add `.BO`). You don't need to set anything to trade Indian stocks.
+
 This is the India edition of Jake Schincariol's [day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) (MIT). The original eleven skills now run on NSE hours, holidays, symbols and rupees by default. Two skills are new: **trader-study**, a walk-forward backtester for opening-range rules on the Nifty 500, and **trader-paper**, a paper-trading journal with a circuit breaker.
 
 The pack never places an order. It tells you what the rules say; you decide, and you enter any order yourself in your broker app.
@@ -79,9 +81,9 @@ The plain reading: in this sample the short breakdown had a small edge before co
 - This is education and tooling, not financial advice. The authors are not SEBI-registered investment advisers or research analysts. A SEBI study (July 2024) found that about 7 in 10 individual intraday traders in the equity cash segment lost money in FY 2022-23.
 - Yahoo's data is unofficial and can be late or wrong. Check prices in your broker app before any real order.
 
-## US mode
+## US mode (optional, kept from the original pack)
 
-Set `TRADER_MARKET=US` to get the original New York behaviour (9:30 ET, NYSE holidays, dollars). `/trader-analyst` and `/trader-pelosi` only work for US stocks.
+This pack is built for the NSE, and `/trader-study` and `/trader-paper` only work on Indian stocks. The original US behaviour is still there if you ever need it: set `TRADER_MARKET=US` for New York hours, NYSE holidays and dollars. `/trader-analyst` and `/trader-pelosi` come from the original pack and only cover US stocks.
 
 ## Tests
 
