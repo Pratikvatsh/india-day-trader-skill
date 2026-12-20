@@ -85,10 +85,10 @@ On macOS and Linux use `python3` if `python` is not found. Running it again upda
 
 ### OpenAI Codex, without cloning
 
-Codex ships a skill installer that can fetch skills from GitHub. Ask Codex:
+Use the following prompt to install all 13 skills from GitHub. For India only, omit `trader-analyst` and `trader-pelosi`, which cover US filings and disclosures.
 
 ```
-$skill-installer install trader-scanner trader-study trader-paper trader-entry trader-exit trader-risk trader-budget trader-broker trader-alerts trader-news trader-timemachine from Pratikvatsh/india-day-trader-skill
+$skill-installer install trader-scanner trader-study trader-paper trader-entry trader-exit trader-risk trader-budget trader-broker trader-alerts trader-news trader-timemachine trader-analyst trader-pelosi from Pratikvatsh/india-day-trader-skill
 ```
 
 ### Google Antigravity, for one project
